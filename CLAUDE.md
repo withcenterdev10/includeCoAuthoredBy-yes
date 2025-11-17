@@ -16,6 +16,7 @@ This is a React + TypeScript + Vite starter template using React 19.2.0. The pro
 ## Tech Stack
 
 - **React 19.2.0** with React DOM
+
 - **TypeScript 5.9.3**
 - **Vite** (rolldown-vite@7.2.2) - Build tool using Rolldown instead of Rollup
 - **SWC** - Used via @vitejs/plugin-react-swc for Fast Refresh
@@ -24,6 +25,7 @@ This is a React + TypeScript + Vite starter template using React 19.2.0. The pro
 ## Project Structure
 
 Simple single-component application:
+
 - [src/main.tsx](src/main.tsx) - Entry point, renders App component in StrictMode
 - [src/App.tsx](src/App.tsx) - Main application component
 - [src/assets/](src/assets/) - Static assets (images, etc.)
@@ -46,6 +48,7 @@ Simple single-component application:
 ## Coding Standards & Conventions
 
 ### TypeScript
+
 - Always use TypeScript for all `.tsx` and `.ts` files
 - Enable strict mode (already configured in tsconfig)
 - Define explicit types for props, state, and function parameters
@@ -53,6 +56,7 @@ Simple single-component application:
 - Avoid `any` type - use `unknown` if type is truly unknown
 
 ### Naming Conventions
+
 - **Components**: PascalCase (e.g., `UserProfile.tsx`)
 - **Files**: Match component name for component files, camelCase for utilities
 - **Functions**: camelCase (e.g., `handleSubmit`, `fetchUserData`)
@@ -60,6 +64,7 @@ Simple single-component application:
 - **Interfaces/Types**: PascalCase with descriptive names (e.g., `UserProfileProps`)
 
 ### File Organization
+
 ```
 src/
 ├── components/       # Reusable UI components
@@ -75,6 +80,7 @@ src/
 ```
 
 ### Code Style
+
 - Use functional components with hooks (no class components)
 - Prefer arrow functions for component definitions
 - Use destructuring for props
@@ -85,48 +91,47 @@ src/
 ## Component Patterns
 
 ### Component Structure
+
 ```tsx
 // 1. Imports
-import { useState, useEffect } from 'react'
-import type { ComponentProps } from './types'
+import { useState, useEffect } from "react";
+import type { ComponentProps } from "./types";
 
 // 2. Types/Interfaces
 interface MyComponentProps {
-  title: string
-  onSubmit: (data: FormData) => void
+  title: string;
+  onSubmit: (data: FormData) => void;
 }
 
 // 3. Component
 export function MyComponent({ title, onSubmit }: MyComponentProps) {
   // 4. Hooks
-  const [state, setState] = useState('')
+  const [state, setState] = useState("");
 
   // 5. Event handlers
   const handleClick = () => {
     // handler logic
-  }
+  };
 
   // 6. Effects
   useEffect(() => {
     // effect logic
-  }, [])
+  }, []);
 
   // 7. Render
-  return (
-    <div>
-      {/* JSX */}
-    </div>
-  )
+  return <div>{/* JSX */}</div>;
 }
 ```
 
 ### Props Patterns
+
 - Always define prop types with TypeScript interfaces
 - Use optional props sparingly - prefer required props with sensible defaults
 - Destructure props in function signature
 - For many props, consider using a configuration object
 
 ### Event Handlers
+
 - Prefix event handler functions with `handle` (e.g., `handleClick`)
 - Prefix callback props with `on` (e.g., `onClick`, `onSubmit`)
 - Use inline functions sparingly - extract to named handlers for better readability
@@ -134,16 +139,19 @@ export function MyComponent({ title, onSubmit }: MyComponentProps) {
 ## State Management
 
 ### Local State
+
 - Use `useState` for component-local state
 - Use `useReducer` for complex state logic with multiple sub-values
 - Keep state as local as possible - lift up only when necessary
 
 ### Global State
+
 - Use React Context for app-wide state that doesn't change frequently
 - For frequent updates, consider using a state management library (Redux, Zustand, Jotai)
 - Avoid prop drilling - use Context or composition patterns
 
 ### State Best Practices
+
 - Initialize state with the correct type
 - Don't store derived data in state - compute it during render
 - Keep state normalized - avoid duplication
@@ -152,15 +160,18 @@ export function MyComponent({ title, onSubmit }: MyComponentProps) {
 ## Styling Guidelines
 
 ### CSS Modules (Recommended)
+
 - Use CSS Modules for component-specific styles
 - Name files as `ComponentName.module.css`
 - Import and use: `import styles from './Component.module.css'`
 
 ### Inline Styles
+
 - Use inline styles sparingly, only for dynamic values
 - Prefer CSS classes for static styles
 
 ### Styling Best Practices
+
 - Use CSS custom properties (variables) for theming
 - Follow BEM or similar naming convention for CSS classes
 - Keep styles co-located with components
@@ -170,13 +181,16 @@ export function MyComponent({ title, onSubmit }: MyComponentProps) {
 ## Development Workflow
 
 ### Git Workflow
+
 - **Main Branch**: `main` - production-ready code
 - **Feature Branches**: `feature/description` or `feat/description`
 - **Bug Fix Branches**: `fix/description` or `bugfix/description`
 - **Hotfix Branches**: `hotfix/description`
 
 ### Commit Messages
+
 Follow conventional commits format:
+
 ```
 <type>(<scope>): <subject>
 
@@ -186,6 +200,7 @@ Follow conventional commits format:
 ```
 
 **Types**:
+
 - `feat`: New feature
 - `fix`: Bug fix
 - `docs`: Documentation changes
@@ -195,6 +210,7 @@ Follow conventional commits format:
 - `chore`: Maintenance tasks
 
 **Examples**:
+
 ```
 feat(auth): add user login functionality
 fix(button): resolve click handler not firing
@@ -202,6 +218,7 @@ docs(readme): update installation instructions
 ```
 
 ### Before Committing
+
 1. Run `npm run lint` to check for linting errors
 2. Run `npm run build` to ensure code compiles
 3. Test your changes locally
@@ -210,10 +227,12 @@ docs(readme): update installation instructions
 ## Testing Guidelines
 
 ### Testing Setup
+
 - Testing framework: (To be configured - consider Vitest for Vite projects)
 - Testing library: (Consider @testing-library/react for component testing)
 
 ### Testing Best Practices
+
 - Write tests for complex business logic
 - Test user interactions, not implementation details
 - Use meaningful test descriptions
@@ -222,12 +241,14 @@ docs(readme): update installation instructions
 - Aim for good coverage but focus on critical paths
 
 ### Test File Organization
+
 - Place test files next to the components they test
 - Name test files: `ComponentName.test.tsx` or `ComponentName.spec.tsx`
 
 ## Performance Considerations
 
 ### React Performance
+
 - Use `React.memo()` for expensive components that re-render frequently
 - Use `useMemo()` for expensive calculations
 - Use `useCallback()` for functions passed to memoized children
@@ -235,12 +256,14 @@ docs(readme): update installation instructions
 - Avoid inline object/array creation in render (causes unnecessary re-renders)
 
 ### Build Performance
+
 - Keep dependencies minimal - audit regularly with `npm ls`
 - Use dynamic imports for code splitting
 - Optimize images and assets
 - Enable tree-shaking by using ES modules
 
 ### Bundle Size
+
 - Monitor bundle size with build output
 - Use production builds for deployment
 - Consider bundle analysis tools (e.g., rollup-plugin-visualizer)
@@ -250,30 +273,35 @@ docs(readme): update installation instructions
 ### Common Issues
 
 #### HMR Not Working
+
 - Check if Vite dev server is running
 - Verify file changes are saved
 - Try restarting the dev server
 - Check for syntax errors in the code
 
 #### TypeScript Errors
+
 - Ensure all dependencies have type definitions
 - Check tsconfig settings
 - Run `npm install` to ensure all packages are installed
 - Restart TypeScript language server in your IDE
 
 #### Build Failures
+
 - Clear node_modules and reinstall: `rm -rf node_modules package-lock.json && npm install`
 - Check for TypeScript errors: `npm run build`
 - Verify all imports are correct
 - Check for circular dependencies
 
 #### ESLint Errors
+
 - Run `npm run lint` to see all errors
 - Fix auto-fixable issues: `npm run lint -- --fix`
 - Check eslint.config.js for rule configuration
 - Ensure ESLint plugins are installed
 
 ### Rolldown-Vite Specific Issues
+
 - If you encounter bundling issues, check Rolldown documentation
 - Some Vite plugins may not be fully compatible with Rolldown
 - Report issues to the rolldown-vite project
@@ -281,42 +309,52 @@ docs(readme): update installation instructions
 ## Deployment
 
 ### Production Build
+
 ```bash
 npm run build
 ```
+
 - Output directory: `dist/`
 - Optimized and minified production bundle
 - Type-checked with TypeScript
 
 ### Preview Production Build
+
 ```bash
 npm run preview
 ```
+
 - Test production build locally before deployment
 - Serves the `dist/` directory
 
 ### Deployment Platforms
 
 #### Vercel
+
 ```bash
 vercel deploy
 ```
+
 - Automatic detection of Vite project
 - Zero configuration needed
 
 #### Netlify
+
 ```bash
 netlify deploy --prod
 ```
+
 - Build command: `npm run build`
 - Publish directory: `dist`
 
 #### GitHub Pages
+
 - Build the project
 - Deploy `dist/` folder to `gh-pages` branch
 - Configure base path in vite.config.ts if needed
 
 #### Docker
+
 ```dockerfile
 FROM node:20-alpine
 WORKDIR /app
@@ -329,6 +367,7 @@ CMD ["serve", "-s", "dist", "-l", "3000"]
 ```
 
 ### Environment Variables
+
 - Create `.env` files for different environments
 - Prefix with `VITE_` to expose to client: `VITE_API_URL`
 - Never commit `.env` files with secrets
@@ -337,6 +376,7 @@ CMD ["serve", "-s", "dist", "-l", "3000"]
 ## Contributing Guidelines
 
 ### Getting Started
+
 1. Fork the repository
 2. Clone your fork: `git clone <your-fork-url>`
 3. Install dependencies: `npm install`
@@ -348,6 +388,7 @@ CMD ["serve", "-s", "dist", "-l", "3000"]
 9. Create a Pull Request
 
 ### Pull Request Process
+
 1. Ensure all tests pass and code builds successfully
 2. Update documentation if needed
 3. Follow the code style and conventions
@@ -356,12 +397,14 @@ CMD ["serve", "-s", "dist", "-l", "3000"]
 6. Address review feedback promptly
 
 ### Code Review Guidelines
+
 - Be respectful and constructive
 - Focus on code quality, not personal preferences
 - Suggest improvements with examples
 - Approve when code meets standards
 
 ### What to Contribute
+
 - Bug fixes
 - New features (discuss in issues first for large features)
 - Documentation improvements
@@ -371,12 +414,14 @@ CMD ["serve", "-s", "dist", "-l", "3000"]
 ## Additional Resources
 
 ### Documentation
+
 - [React Documentation](https://react.dev)
 - [TypeScript Documentation](https://www.typescriptlang.org/docs/)
 - [Vite Documentation](https://vitejs.dev)
 - [Rolldown Documentation](https://rolldown.rs)
 
 ### Learning Resources
+
 - React patterns and best practices
 - TypeScript advanced types
 - Performance optimization techniques
@@ -385,18 +430,21 @@ CMD ["serve", "-s", "dist", "-l", "3000"]
 ## Project Maintenance
 
 ### Dependency Updates
+
 - Review and update dependencies regularly
 - Test thoroughly after updates
 - Use `npm outdated` to check for updates
 - Use `npm audit` to check for security vulnerabilities
 
 ### Code Quality
+
 - Run linting regularly
 - Maintain consistent code style
 - Refactor when code becomes complex
 - Keep dependencies minimal and up-to-date
 
 ### Documentation
+
 - Keep CLAUDE.md updated with project changes
 - Document complex logic and decisions
 - Update README.md for user-facing changes

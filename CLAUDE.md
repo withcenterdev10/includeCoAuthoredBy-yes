@@ -275,7 +275,7 @@ docs(readme): update installation instructions
 #### HMR Not Working
 
 - Check if Vite dev server is running
-- Verify file changes are saved
+- Verify file changes are save
 - Try restarting the dev server
 - Check for syntax errors in the code
 
